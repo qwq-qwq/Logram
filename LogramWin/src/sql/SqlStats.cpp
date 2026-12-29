@@ -11,8 +11,10 @@ struct StatDef {
 static constexpr StatDef kStatDefs[] = {
     {"r",  "Rows",    ""},
     {"t",  "Total",   "us"},
-    {"fr", "Fetch",   "us"},
-    {"c",  "Cache",   ""},
+    // fr: time to first row, i.e. prepare + execute (ttfr in UB ubApp.pas); row fetching is t - fr
+    {"fr", "First row",  "us"},
+    // c: prepared statement cache index + 1; 0 = prepared anew
+    {"c",  "Stmt cache", ""},
     {"w",  "Write",   "us"},
     {"p",  "Prepare", "us"},
     {"e",  "Exec",    "us"},

@@ -297,8 +297,8 @@ enum SQLStats {
     private static let statDefs: [(key: String, label: String, unit: String)] = [
         ("r",  "Rows",       ""),    // rows returned
         ("t",  "Total",      "us"),  // total time (microseconds)
-        ("fr", "Fetch",      "us"),  // fetch/read time (microseconds)
-        ("c",  "Cache",      ""),    // cache hits
+        ("fr", "First row",  "us"),  // time to first row: prepare + execute (ttfr in UB ubApp.pas); row fetching is t - fr
+        ("c",  "Stmt cache", ""),    // prepared statement cache index + 1; 0 = prepared anew
         ("w",  "Write",      "us"),  // write time
         ("p",  "Prepare",    "us"),  // prepare time
         ("e",  "Exec",       "us"),  // execute time

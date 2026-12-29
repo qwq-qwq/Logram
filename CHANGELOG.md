@@ -6,6 +6,9 @@ Platform labels show where a change applies; unlabeled entries apply to macOS, W
 
 ## [Unreleased]
 
+### Changed
+- SQL line counters in the detail panel are labeled by what UnityBase actually writes: `fr` is now **First row** (time to the first row, that is prepare and execute; fetching the rows takes `t - fr`) instead of "Fetch", and `c` is **Stmt cache** (prepared statement cache index plus one, 0 means the statement was prepared anew) instead of "Cache".
+
 ## [1.2.16] - 2026-11-26
 
 ### Added
